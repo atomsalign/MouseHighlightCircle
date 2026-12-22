@@ -1,5 +1,11 @@
 # MouseHighlightCircle
 
+## Changes in this fork
+
+- Your settings (size, color, alpha and the rest) now save between logins. The addon used to read its saved settings before the game loaded them.
+- The slash command works on the 1.12 client (Turtle WoW) as well as 3.3.5.
+
+
 A lightweight addon for **Turtle WoW (1.12.1) / Ascension WoW** that adds a pixelated white ring around your mouse cursor. Fully customizable — size, color, alpha, combat-only mode, and more.
 
 ## Features

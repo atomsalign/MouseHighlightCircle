@@ -11,11 +11,10 @@ MHC.defaults = {
     hideOnMount = false,
 }
 
-if not MouseHighlightCircleDB then MouseHighlightCircleDB = {} end
-MHC.db = MouseHighlightCircleDB
-for k, v in pairs(MHC.defaults) do
-    if MHC.db[k] == nil then MHC.db[k] = v end
-end
+-- FIX: SavedVariables aren't loaded yet when this file runs. Use defaults
+-- until VARIABLES_LOADED, then switch to the real saved table (see below).
+MHC.db = {}
+for k, v in pairs(MHC.defaults) do MHC.db[k] = v end
 
 local frame = CreateFrame("Frame", "MouseHighlightCircleFrame", UIParent)
 
@@ -133,7 +132,18 @@ end)
 frame:RegisterEvent("PLAYER_ENTER_COMBAT")
 frame:RegisterEvent("PLAYER_LEAVE_COMBAT")
 frame:RegisterEvent("PLAYER_AURAS_CHANGED")
+frame:RegisterEvent("VARIABLES_LOADED")
 frame:SetScript("OnEvent", function()
+    if event == "VARIABLES_LOADED" then
+        if type(MouseHighlightCircleDB) ~= "table" then MouseHighlightCircleDB = {} end
+        MHC.db = MouseHighlightCircleDB
+        for k, v in pairs(MHC.defaults) do
+            if MHC.db[k] == nil then MHC.db[k] = v end
+        end
+        MHC:Apply()
+        MHC:Refresh()
+        return
+    end
     if MHC.db.combatOnly then MHC:Refresh() end
     if MHC.db.hideOnMount then
         MHC.mounted = MHC:IsMounted()
@@ -146,7 +156,7 @@ MHC:Refresh()
 
 local function Split(msg)
     local args = {}
-    for arg in string.gmatch(msg or "", "%S+") do
+    for arg in (string.gmatch or string.gfind)(msg or "", "%S+") do
         tinsert(args, string.lower(arg))
     end
     return args
@@ -172,7 +182,7 @@ end
 SLASH_MHC1 = "/mhc"
 SlashCmdList["MHC"] = function(msg)
     local args = Split(msg)
-    if #args == 0 then PrintHelp(); return end
+    if table.getn(args) == 0 then PrintHelp(); return end
 
     local cmd = args[1]
 
