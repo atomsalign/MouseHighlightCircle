@@ -3,10 +3,10 @@
 ## Changes in this fork
 
 - Your settings (size, color, alpha and the rest) now save between logins. The addon used to read its saved settings before the game loaded them.
-- The slash command works on the 1.12 client (Turtle WoW) as well as 3.3.5.
+- The slash command works on the 1.12 client as well as 3.3.5.
 
 
-A lightweight addon for **Turtle WoW (1.12.1) / Ascension WoW** that adds a pixelated white ring around your mouse cursor. Fully customizable — size, color, alpha, combat-only mode, and more.
+A lightweight addon for **1.12.1 / Ascension WoW (3.3.5)** that adds a pixelated white ring around your mouse cursor. Fully customizable — size, color, alpha, combat-only mode, and more.
 
 ## Features
 
@@ -20,7 +20,7 @@ A lightweight addon for **Turtle WoW (1.12.1) / Ascension WoW** that adds a pixe
 - **Keybinding support**: Bind a key to toggle the ring (Key Bindings → MouseHighlightCircle → Toggle Circle)
 - **Settings persist** across sessions (SavedVariables)
 - Slash commands: `/mhc show`, `/mhc hide`, `/mhc toggle`
-- Lightweight and optimized for Turtle WoW (1.12.1) and Ascension WoW (3.3.5)
+- Lightweight and optimized for 1.12.1 and Ascension WoW (3.3.5)
 
 ## Installation
 
@@ -51,7 +51,7 @@ Go to **Key Bindings** → **MouseHighlightCircle** → **Toggle Circle** to ass
 ## Compatibility
 
 - ✅ **Ascension WoW** — fully compatible (Interface 30300). Tested.
-- ✅ **Turtle WoW** (Vanilla 1.12.1) — fully compatible. Tested.
+- ✅ **Vanilla 1.12.1** — fully compatible. Tested.
 - May work on other 1.12.1 / 3.3.5-based servers.
 
 ## Contributing
@@ -60,7 +60,7 @@ Fork and submit pull requests! Open an issue for bugs or suggestions.
 
 ## Credits
 
-Developed by goamania for the Turtle WoW / Ascension WoW community.
+Developed by goamania for the 1.12.1 / Ascension WoW community.
 
 ## License
 
