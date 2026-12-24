@@ -1,3 +1,5 @@
+if MouseHighlightCircle_Classic then setfenv(1, MouseHighlightCircle_Classic) end   -- newer clients, see Classic.lua
+
 local MHC = {}
 
 MHC.defaults = {
@@ -84,6 +86,7 @@ end
 MHC.mountTooltip = CreateFrame("GameTooltip", "MHCMountCheck", nil, "GameTooltipTemplate")
 
 function MHC:IsMounted()
+    if CLASSIC_CLIENT then return IsMounted() and true or false end
     for i = 1, 32 do
         local name = UnitBuff("player", i)
         if not name then break end

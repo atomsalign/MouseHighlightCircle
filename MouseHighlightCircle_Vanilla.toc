@@ -1,0 +1,8 @@
+## Interface: 11402
+## Title: MouseHighlightCircle
+## Notes: Adds a customizable ring around the mouse cursor. /mhc for options.
+## Author: goamania
+## Version: 2.1
+## SavedVariables: MouseHighlightCircleDB
+Classic.lua
+MouseHighlightCircle.lua
