@@ -1,75 +1,40 @@
 # MouseHighlightCircle
 
-## 1.14.2 support is experimental
-
-This addon now loads on the 1.14.2 client. The author has not tested it in game on that client yet. Expect bugs. Report them on GitHub or Discord, with the error text or a screenshot. Type `/console scriptErrors 1` to show errors.
+MouseHighlightCircle draws a ring around your mouse cursor, so you keep track of it in combat. Built for the 1.12.1 and 3.3.5 clients.
 
 ## Changes in this fork
 
-- Your settings (size, color, alpha and the rest) now save between logins. The addon used to read its saved settings before the game loaded them.
+- Your settings save between logins. The addon used to read them before the game loaded them.
 - The slash command works on the 1.12.1 client as well as 3.3.5.
 
+## What it does
 
-A lightweight addon for **1.12.1 / Ascension WoW (3.3.5)** that adds a pixelated white ring around your mouse cursor. Fully customizable — size, color, alpha, combat-only mode, and more.
+- Draws a pixelated ring with a transparent centre. You set the size, color and transparency.
+- Hides the ring out of combat, while you hold right-click, or while mounted. Each option has its own switch.
 
-## Features
+## Commands
 
-- Pixelated white ring around the mouse cursor (transparent center)
-- **Customizable size**: `/mhc size N` (8–128)
-- **Customizable color**: `/mhc color R G B` (0–1 each)
-- **Customizable alpha**: `/mhc alpha N` (0–1)
-- **Combat-only mode**: `/mhc combat` — only shows the ring in combat
-- **Hide on right-click**: `/mhc rightclick` — hides the ring while holding right-click
-- **Auto-hide while mounted**: `/mhc mount` — hides the ring when mounted, shows when dismounted (detected via buff tooltip scan)
-- **Keybinding support**: Bind a key to toggle the ring (Key Bindings → MouseHighlightCircle → Toggle Circle)
-- **Settings persist** across sessions (SavedVariables)
-- Slash commands: `/mhc show`, `/mhc hide`, `/mhc toggle`
-- Lightweight and optimized for 1.12.1 and Ascension WoW (3.3.5)
+| Command | What it does |
+|---|---|
+| `/mhc` | List all commands |
+| `/mhc show`, `hide` or `toggle` | Show or hide the ring |
+| `/mhc size <8-128>` | Ring size, default 32 |
+| `/mhc color <r> <g> <b>` | Color, each from 0 to 1, default 1 1 1 |
+| `/mhc alpha <0-1>` | Opacity, default 0.7 |
+| `/mhc combat` | Only show the ring in combat, on or off |
+| `/mhc rightclick` | Hide the ring while you hold right-click, on or off |
+| `/mhc mount` | Hide the ring while mounted, on or off |
+| `/mhc status` | Show your settings |
 
-## Installation
+## Good to know
 
-1. Download the latest release.
-2. Extract `MouseHighlightCircle` into `World of Warcraft/Interface/AddOns/`.
-3. Launch the game, enable the addon, and log in.
-5. Use `/mhc show` or `/mhc toggle` in-game.
+- Set a key under Key Bindings, MouseHighlightCircle, Toggle Circle.
 
-## Slash Commands
+## 1.14.2 support is experimental
 
-| Command | Description |
-|---------|-------------|
-| `/mhc show` | Show the circle |
-| `/mhc hide` | Hide the circle |
-| `/mhc toggle` | Toggle show/hide |
-| `/mhc size N` | Set ring size (8–128, default 32) |
-| `/mhc color R G B` | Set RGB color (0–1 each, default 1 1 1) |
-| `/mhc alpha N` | Set transparency (0–1, default 0.7) |
-| `/mhc combat` | Toggle combat-only mode |
-| `/mhc rightclick` | Toggle hide on right-click |
-| `/mhc mount` | Toggle auto-hide while mounted |
-| `/mhc status` | Show current settings |
-
-## Keybinding
-
-Go to **Key Bindings** → **MouseHighlightCircle** → **Toggle Circle** to assign a hotkey.
-
-## Compatibility
-
-- ✅ **Ascension WoW** — fully compatible (Interface 30300). Tested.
-- ✅ **Vanilla 1.12.1** — fully compatible. Tested.
-- May work on other 1.12.1 / 3.3.5-based servers.
-
-## Contributing
-
-Fork and submit pull requests! Open an issue for bugs or suggestions.
+The addon loads on the 1.14.2 client. The author has not tested it in game there yet, so expect bugs. Type `/console scriptErrors 1` to show errors. Report them on GitHub or Discord with the error text or a screenshot.
 
 ## Credits
 
-Developed by goamania for the 1.12.1 / Ascension WoW community.
-
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-BTC: bc1qlaurnxw4uxslr35jyxl9uzp3m7z02krwxzt9ef
+- Original addon by [goamania](https://github.com/goamania/MouseHighlightCircle). Donations to goamania (BTC): bc1qlaurnxw4uxslr35jyxl9uzp3m7z02krwxzt9ef
+- MIT License, see [LICENSE](LICENSE)
